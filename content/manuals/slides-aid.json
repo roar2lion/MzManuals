@@ -44,7 +44,7 @@
               "items": [
                 "**Milestone years.** The investment periods are a list of years set by the user (`milestone_years` in the V0 model creator's `config.csv`). Each milestone stands for the years until the next one, at its own year's data; the last one runs to the end of the horizon. Eight are used, placed where the inputs change.",
                 "**Myopic blocks.** The periods are solved in three blocks, in order: 2023–2029, 2030–2035, and 2040 with 2050 (`planning_mode = myopic` and `myopic_block_end_years = 2029 2035 2050` in RunModel's `config.csv`). Each block is a separate, smaller solve, and what it builds is locked in for the next ([@#vintages-persistence]).",
-                "**Block ends placed outside temporary events.** A block can't see past its last year, so a block that ends inside a short event builds for that event alone: a 2023–2030 block built 777 MW of PES solar just to get through the 2029–2030 supply crunch, which perfect foresight never builds. Block ends are therefore kept off contract ends, demand steps and steep cost declines."
+                "**Block ends placed outside temporary events.** A block can't see past its last year, so a block that ends inside a short event builds for that event alone: a 2023–2030 block built 777 MW of BES solar just to get through the 2029–2030 supply crunch, which perfect foresight never builds. Block ends are therefore kept off contract ends, demand steps and steep cost declines."
               ]
             },
             {
@@ -57,7 +57,7 @@
                 ["2027", "2027–2028", "Build limits open; new lines can be built from July 2027", "1"],
                 ["2029", "2029", "Demand jump: Mozal returns", "1"],
                 ["2030", "2030–2031", "Last year of the contracted export to South Africa", "2"],
-                ["2032", "2032–2034", "Run-of-river planned minimums; DES dam hydro; `South-Center 2027-2032` line deadline", "2"],
+                ["2032", "2032–2034", "Run-of-river planned minimums; GDS dam hydro; `South-Center 2027-2032` line deadline", "2"],
                 ["2035", "2035–2039", "Reporting year", "2"],
                 ["2040", "2040–2049", "Reporting year; 2045 was dropped so that block 3 stays solvable", "3"],
                 ["2050", "2050–2052", "Reporting year; runs to the end of the horizon", "3"]
@@ -152,8 +152,8 @@
             {
               "type": "table",
               "id": "tab-solar-vintages",
-              "caption": "The eight rows of `Xp_SolarPV_Center` in generators.csv (PES), with what the DES solution built.",
-              "columns": ["Vintage", "build_year", "capital_cost ($/MW-yr)", "Built in DES (MW)"],
+              "caption": "The eight rows of `Xp_SolarPV_Center` in generators.csv (BES), with what the GDS solution built.",
+              "columns": ["Vintage", "build_year", "capital_cost ($/MW-yr)", "Built in GDS (MW)"],
               "rows": [
                 ["Xp_SolarPV_Center_2023", "2023", "136,892", "0"],
                 ["Xp_SolarPV_Center_2027", "2027", "94,807", "0"],
@@ -164,7 +164,7 @@
                 ["Xp_SolarPV_Center_2040", "2040", "51,197", "1,326"],
                 ["Xp_SolarPV_Center_2050", "2050", "39,151", "8,498"]
               ],
-              "notes": "Every row also has `p_nom_extendable` True, `p_nom` 0, `p_nom_max` 54,420.5 MW and `lifetime` 30. The built capacity is `p_nom_opt` in Compiled models/DES_Solution.nc."
+              "notes": "Every row also has `p_nom_extendable` True, `p_nom` 0, `p_nom_max` 54,420.5 MW and `lifetime` 30. The built capacity is `p_nom_opt` in Compiled models/GDS_Solution.nc."
             },
             {
               "type": "list",
@@ -208,7 +208,7 @@
         "PypsaExpansion/Scripts/V0 model creator/network_builder.py",
         "PypsaExpansion/Scripts/RunModel/myopic.py",
         "PypsaExpansion/PypsaModel/Model csvs/generators.csv, global_constraints.csv",
-        "PypsaExpansion/PypsaModel/Compiled models/DES_Solution.nc"
+        "PypsaExpansion/PypsaModel/Compiled models/GDS_Solution.nc"
       ]
     },
     {
@@ -388,7 +388,7 @@
               "items": [
                 "**generators.csv**: the `HyDam_Center_*` rows have `p_max_pu` 0.96, so only availability limits an hour; there is no hourly capacity-factor cap.",
                 "**`meta.json`, `max_cf_month.HyDam_Center`**: 0.98 in January–March, falling to 0.63 in August–October. `max_cf` holds the annual caps, e.g. `Bio_South` 0.5.",
-                "**In the DES solution, August 2030**, Cahora Bassa (2,075 MW) uses its 63.1% budget exactly, while its hourly output ranges from 0 to 96% of capacity."
+                "**In the GDS solution, August 2030**, Cahora Bassa (2,075 MW) uses its 63.1% budget exactly, while its hourly output ranges from 0 to 96% of capacity."
               ]
             },
             {
@@ -583,12 +583,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "`PypsaExpansion/PypsaModel/Model csvs/` is the PES baseline, written from `base_model.nc` by NcCsvConverter. Its `DES/` subfolder holds only the files that differ for DES; a DES run lays them over the baseline. The rows of every time-series file follow `snapshots.csv` row by row (their first column is the row number)."
+          "text": "`PypsaExpansion/PypsaModel/Model csvs/` is the BES baseline, written from `base_model.nc` by NcCsvConverter. Its `GDS/` subfolder holds only the files that differ for GDS; a GDS run lays them over the baseline. The rows of every time-series file follow `snapshots.csv` row by row (their first column is the row number)."
         },
         {
           "type": "table",
           "id": "tab-csv-map",
-          "caption": "Files in the model csvs folder (PES, 20 October 2026).",
+          "caption": "Files in the model csvs folder (BES, 20 October 2026).",
           "columns": ["File", "What it holds", "Efforts"],
           "rows": [
             ["buses.csv, loads.csv", "The 3 nodes (South, North, Center) and one load per node", "—"],

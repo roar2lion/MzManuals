@@ -82,18 +82,20 @@
       "definition": "The factor that turns an overnight build cost into an equal yearly payment over the economic life: $`i(1+i)^n / ((1+i)^n - 1)`$ at interest rate $`i`$ over $`n`$ years."
     },
     {
-      "id": "pes",
-      "term": "PES",
+      "id": "bes",
+      "term": "BES",
+      "expansion": "Baseline Energy Scenario",
       "applies_to": ["PLEXOS", "PyPSA"],
-      "definition": "The base scenario. In PLEXOS its data carries no scenario tag, and every other scenario is an overlay of `_S.{tag}` files on top of it.",
-      "see_also": ["des"]
+      "definition": "The base scenario (called PES until 26 Nov 2026). In PLEXOS its data carries no scenario tag, and every other scenario is an overlay of `_S.{tag}` files on top of it.",
+      "see_also": ["gds"]
     },
     {
-      "id": "des",
-      "term": "DES",
+      "id": "gds",
+      "term": "GDS",
+      "expansion": "Green Development Scenario",
       "applies_to": ["PLEXOS", "PyPSA"],
-      "definition": "Scenario whose annual demand follows the RETO-DES projections from 2030, ramping from the [[pes]] level after 2026. It uses PES data everywhere else.",
-      "see_also": ["pes"]
+      "definition": "Scenario (called DES until 26 Nov 2026) whose annual demand follows the RETO-DES projections from 2030, ramping from the [[bes]] level after 2026. It uses BES data everywhere else.",
+      "see_also": ["bes"]
     }
   ]
 }

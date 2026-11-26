@@ -198,7 +198,7 @@ k = 1 - (\text{FOR} + \text{MR})
 | CSP solar field | 3.5 + 8 | 0.885 |
 
 <!-- text -->
-PLEXOS's results confirm this: in DES 2030 every gas unit runs at a capacity factor of 89.4–89.5%, exactly $`k`$. The builder applies $`k`$ per PLEXOS object, read from the skeleton:
+PLEXOS's results confirm this: in GDS 2030 every gas unit runs at a capacity factor of 89.4–89.5%, exactly $`k`$. The builder applies $`k`$ per PLEXOS object, read from the skeleton:
 
 <!-- entries {"fields": [{"key": "rule", "label": "Derating"}]} -->
 - **Solar PV and wind**
@@ -211,7 +211,7 @@ PLEXOS's results confirm this: in DES 2030 every gas unit runs at a capacity fac
   - rule: Discharging only. Charging stays at −Solar Multiple, because the Charge Link ties it to the field's own, already derated, output ([@#csp-links]).
 
 <!-- callout {"kind": "note", "title": "Why it matters"} -->
-Until October 2026 the builder ignored these rates, so gas was 100% available in PyPSA against 89.5% in PLEXOS. That was the main reason PyPSA's DES 2030 system showed no supply crunch: prices near 50 $/MWh against PLEXOS's ~107 $/MWh, and no early wind or run-of-river hydro build.
+Until October 2026 the builder ignored these rates, so gas was 100% available in PyPSA against 89.5% in PLEXOS. That was the main reason PyPSA's GDS 2030 system showed no supply crunch: prices near 50 $/MWh against PLEXOS's ~107 $/MWh, and no early wind or run-of-river hydro build.
 
 <a id="corridors"></a>
 
@@ -683,13 +683,13 @@ Two settings bring the problem down to a size that solves:
 | 2027 | Build limits open for almost every technology; new lines can be built from July 2027 | 2027–2028 | 1 |
 | 2029 | Demand jump: Mozal returns | 2029 | 1 |
 | 2030 | Reporting year; last steps in interconnector and cross-border capacity; last year of the contracted export to South Africa | 2030–2031 | 2 |
-| 2032 | Run-of-river planned minimums start; DES dam hydro opens; `South-Center 2027-2032` line deadline | 2032–2034 | 2 |
+| 2032 | Run-of-river planned minimums start; GDS dam hydro opens; `South-Center 2027-2032` line deadline | 2032–2034 | 2 |
 | 2035 | Reporting year | 2035–2039 | 2 |
 | 2040 | Reporting year | 2040–2049 | 3 |
 | 2050 | Reporting year; runs to the horizon end | 2050–2052 | 3 |
 
 <!-- callout {"kind": "warning", "title": "Where a block ends matters"} -->
-A block can't see past its last year. Ending one inside a temporary event (a contract about to end, a demand step) or before a steep cost decline makes it build for that moment alone: a 2023–2030 block built 777 MW of PES solar to get through the 2029–2030 supply crunch, which neither model builds with perfect foresight. So block ends are placed where nothing temporary happens. A look-ahead (`myopic_lookahead_years`, like PLEXOS's `Step Overlap`) is available, but enlarges every solve, so it is a last resort.
+A block can't see past its last year. Ending one inside a temporary event (a contract about to end, a demand step) or before a steep cost decline makes it build for that moment alone: a 2023–2030 block built 777 MW of BES solar to get through the 2029–2030 supply crunch, which neither model builds with perfect foresight. So block ends are placed where nothing temporary happens. A look-ahead (`myopic_lookahead_years`, like PLEXOS's `Step Overlap`) is available, but enlarges every solve, so it is a last resort.
 
 <a id="overnight"></a>
 
